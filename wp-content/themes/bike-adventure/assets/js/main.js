@@ -183,6 +183,76 @@ document.addEventListener('DOMContentLoaded', function () {
 		L.marker(pos).addTo(map).bindPopup(window.bikeAdventureMap.label);
 	}
 
+	// Ride videos: clips play muted only while on screen. Nothing downloads
+	// until a clip is near the viewport; no autoplay for reduced motion or
+	// data saver. Tapping a clip opens the full player.
+	// Phones get the tall cut of the highlight reel.
+	if (window.matchMedia('(max-width: 700px)').matches) {
+		document.querySelectorAll('.video-reel[data-tall-src]').forEach(function (reel) {
+			var v = reel.querySelector('video'), btn = reel.querySelector('.video-card-play');
+			v.dataset.src = reel.dataset.tallSrc;
+			if (reel.dataset.tallPoster) v.poster = reel.dataset.tallPoster;
+			btn.dataset.video = reel.dataset.tallSrc;
+			reel.style.setProperty('--r', reel.dataset.tallRatio);
+			reel.classList.remove('is-wide');
+			reel.classList.add('is-tall');
+		});
+	}
+	var clips = document.querySelectorAll('.video-card-media');
+	if (clips.length) {
+		var conn = navigator.connection || {};
+		var autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !conn.saveData && 'IntersectionObserver' in window;
+		if (autoplay) {
+			var clipObserver = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					var v = entry.target;
+					if (entry.isIntersecting) {
+						if (!v.getAttribute('src')) v.src = v.dataset.src;
+						var p = v.play();
+						if (p && p.catch) p.catch(function () {});
+					} else if (!v.paused) {
+						v.pause();
+					}
+				});
+			}, { threshold: 0.35 });
+			clips.forEach(function (v) { clipObserver.observe(v); });
+		}
+
+		var modal = document.getElementById('video-modal');
+		if (modal) {
+			var player = modal.querySelector('video');
+			var opener = null;
+			var closeModal = function () {
+				player.pause();
+				player.removeAttribute('src');
+				player.load();
+				modal.hidden = true;
+				document.body.style.overflow = '';
+				if (opener) opener.focus();
+			};
+			document.querySelectorAll('.video-card-play').forEach(function (btn) {
+				btn.addEventListener('click', function () {
+					opener = btn;
+					var card = btn.closest('.video-card');
+					var thumb = card && card.querySelector('video');
+					player.poster = thumb ? thumb.getAttribute('poster') || '' : '';
+					player.src = btn.dataset.video;
+					modal.hidden = false;
+					document.body.style.overflow = 'hidden';
+					modal.querySelector('.video-modal-close').focus();
+					var p = player.play();
+					if (p && p.catch) p.catch(function () {});
+				});
+			});
+			modal.addEventListener('click', function (e) {
+				if (e.target === modal || e.target.classList.contains('video-modal-close')) closeModal();
+			});
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape' && !modal.hidden) closeModal();
+			});
+		}
+	}
+
 	// Lightbox for the Gallery page
 	var overlay = document.getElementById('lightbox');
 	if (overlay) {

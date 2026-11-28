@@ -943,3 +943,37 @@ article.entry-content { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
   .js .reveal, .js .reveal-stagger > * { opacity: 1; transform: none; }
   .hero-slide { transform: none; }
 }
+
+/* Uploaded logo (Site Content → Logo & Google) */
+.site-logo .custom-logo-link { display: flex; align-items: center; }
+.site-logo .custom-logo { display: block; width: auto; height: auto; max-height: 52px; max-width: 220px; }
+.footer-logo .custom-logo { max-height: 64px; max-width: 240px; }
+
+/* ---------- Ride videos ---------- */
+.video-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+/* Clips keep their own shape: rows fill the width, wide clips take more room. */
+.video-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.video-grid .video-card { flex: var(--r) 1 calc(var(--r) * 230px); }
+.video-grid::after { content: ""; flex: 10 1 0; }
+.video-strip .video-card { aspect-ratio: 4 / 5; }
+.video-reel { margin-bottom: 24px; }
+.video-reel.is-tall { width: min(100%, calc(80vh * var(--r))); margin-inline: auto; }
+.video-card { position: relative; margin: 0; aspect-ratio: var(--r, 4 / 5); border-radius: var(--radius); overflow: hidden; background: var(--brand-forest-deep); box-shadow: var(--shadow-soft); }
+.video-card-media { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-card-play { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 14px; border: 0; background: linear-gradient(to top, rgba(16, 20, 13, 0.5), transparent 45%); color: #fff; cursor: pointer; }
+.video-card-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(16, 20, 13, 0.55); backdrop-filter: blur(4px); transition: transform 0.25s var(--ease-out), background 0.25s; }
+.video-card-icon svg { margin-left: 3px; }
+.video-card-play:hover .video-card-icon, .video-card-play:focus-visible .video-card-icon { transform: scale(1.08); background: var(--brand-orange); }
+.video-card-play:focus-visible { outline: 3px solid var(--brand-orange); outline-offset: -3px; }
+@media (max-width: 900px) {
+  .video-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin-right: -16px; padding-right: 16px; }
+  .video-strip .video-card { scroll-snap-align: start; }
+}
+.video-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 56px 16px 24px; background: rgba(16, 20, 13, 0.94); }
+.video-modal[hidden] { display: none; }
+.video-modal-media { max-width: min(100%, 960px); max-height: 86vh; border-radius: var(--radius-sm); background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+.video-modal-close { position: absolute; top: 12px; right: 16px; width: 48px; height: 48px; border: 0; background: none; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; }
+.tour-video { margin: 0 0 2rem; }
+.tour-video video { display: block; width: 100%; max-height: 70vh; border-radius: var(--radius); background: #000; }
+.admin-bar .video-modal-close { top: 44px; }
+@media (max-width: 782px) { .admin-bar .video-modal-close { top: 58px; } }
