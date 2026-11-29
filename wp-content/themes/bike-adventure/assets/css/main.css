@@ -39,7 +39,7 @@
   --step-5: clamp(2.75rem, 1.6rem + 5vw, 5.75rem);
 
   /* Space */
-  --space-section: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --space-section: clamp(3.25rem, 2.25rem + 3.5vw, 5.5rem);
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 1.75rem);
 
   /* Shape & depth */
@@ -360,7 +360,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Quiet range along the foot of a dark section. */
 .range--quiet { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(90px, 11vw, 170px); opacity: 0.5; z-index: 0; }
-.section.section-forest { padding-bottom: calc(var(--space-section) + clamp(60px, 7vw, 110px)); overflow: hidden; }
+.section.section-forest { padding-bottom: calc(var(--space-section) + clamp(48px, 5vw, 80px)); overflow: hidden; }
 .section.section-forest > .container { position: relative; z-index: 1; }
 
 /* Mini range in the booking card header. */
@@ -385,7 +385,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .section-forest, .section-dark { background: var(--brand-forest-deep); color: var(--on-dark); }
 .section-forest h2, .section-forest h3, .section-dark h2, .section-dark h3 { color: var(--white); }
 
-.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(2rem, 1.4rem + 2vw, 3.25rem); }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(1.5rem, 1.1rem + 1.4vw, 2.5rem); }
 .section-head-text { max-width: 640px; }
 .section-head h2 { margin-bottom: 0.3em; }
 .section-head p { color: var(--ink-muted); font-size: var(--step-1); margin: 0; }
@@ -453,7 +453,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .media-fallback-ridge.ridge { fill: rgba(239, 230, 210, 0.12); height: 45%; }
 
 /* ---------- Why ride with us ---------- */
-.why-ride-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 1rem + 5vw, 6rem); align-items: start; }
+.why-ride-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 1rem + 3.5vw, 4.5rem); align-items: start; }
 .why-ride-intro { position: sticky; top: 120px; }
 .why-ride-intro > p { color: var(--on-dark-muted); font-size: var(--step-1); max-width: 46ch; }
 @media (max-width: 900px) {
@@ -603,7 +603,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--brand-forest-deep);
   padding: 150px 0 clamp(72px, 4rem + 4vw, 120px);
 }
-.page-hero--lg { padding-top: 180px; padding-bottom: clamp(96px, 5rem + 6vw, 170px); }
+.page-hero--lg { padding-top: 160px; padding-bottom: clamp(80px, 4rem + 4.5vw, 130px); }
 .page-hero.has-photo { background: var(--brand-forest-deep) var(--hero-photo) center / cover no-repeat; }
 .page-hero.has-photo::before {
   content: ""; position: absolute; inset: 0;
@@ -620,7 +620,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .breadcrumbs a:last-child { color: var(--brand-orange); }
 
 /* ---------- Founder ---------- */
-.founder-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2.5rem, 1rem + 5vw, 6.5rem); align-items: center; }
+.founder-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 1rem + 3.5vw, 4.5rem); align-items: center; }
 .founder-media { position: relative; padding: 0 0 56px 0; }
 .founder-photo { margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 5 / 4; box-shadow: var(--shadow-lift); }
 .founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
@@ -971,7 +971,7 @@ article.entry-content { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
 }
 .video-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 56px 16px 24px; background: rgba(16, 20, 13, 0.94); }
 .video-modal[hidden] { display: none; }
-.video-modal-media { max-width: min(100%, 960px); max-height: 86vh; border-radius: var(--radius-sm); background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+.video-modal-media { max-width: min(100%, 820px); max-height: 86vh; border-radius: var(--radius-sm); background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
 .video-modal-close { position: absolute; top: 12px; right: 16px; width: 48px; height: 48px; border: 0; background: none; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; }
 .tour-video { margin: 0 0 2rem; }
 .tour-video video { display: block; width: 100%; max-height: 70vh; border-radius: var(--radius); background: #000; }
@@ -983,3 +983,29 @@ article.entry-content { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
 .quote-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .field-hint { display: block; margin-top: 6px; font-size: var(--step--1); color: var(--ink-muted); }
 .review-form input[type="file"] { width: 100%; padding: 10px; border: 1px dashed var(--line); border-radius: var(--radius-sm); background: var(--white, #fff); }
+
+/* Homepage videos: text beside a reel kept near its real resolution */
+.video-feature { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.75rem, 1rem + 3vw, 4rem); align-items: center; }
+.video-feature-text h2 { margin-bottom: 0.35em; }
+.video-feature-text .lede-sm { color: var(--ink-muted); margin-bottom: 1.25rem; }
+.video-feature-points { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 10px; }
+.video-feature-points li { display: flex; gap: 10px; align-items: flex-start; }
+.video-feature-points svg { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--brand-orange); }
+.video-feature-media .video-reel { margin: 0 0 0 auto; }
+.video-feature-media .video-reel.is-wide { max-width: 640px; }
+.video-feature-media .video-reel.is-tall { width: min(100%, 320px, calc(70vh * var(--r))); margin-inline: auto; }
+@media (max-width: 860px) {
+  .video-feature { grid-template-columns: 1fr; }
+  .video-feature-media .video-reel.is-wide { max-width: none; }
+}
+/* Gallery reel: don't stretch low-resolution footage across the full page */
+/* Two plain sections in a row share one gap instead of stacking two. */
+.section:not(.section-alt):not(.section-forest):not(.section-dark):not(.founder) + .section:not(.section-alt):not(.section-forest):not(.section-dark):not(.founder) { padding-top: 0; }
+.section-forest + .section-videos { padding-top: calc(var(--space-section) * 0.55); }
+
+/* Gallery: one filter row, photos and videos in the same masonry grid */
+.gallery-filters { flex-direction: row; flex-wrap: wrap; gap: 12px 36px; margin-bottom: 28px; }
+.gallery-grid .video-card { display: block; margin: 0 0 16px; break-inside: avoid; border-radius: var(--radius-sm); box-shadow: none; }
+@media (max-width: 700px) { .gallery-grid .video-card { margin-bottom: 10px; } }
+.gallery-grid .video-card.is-hidden { display: none; }
+.video-card .gallery-item-caption { pointer-events: none; padding-left: 68px; z-index: 1; }
